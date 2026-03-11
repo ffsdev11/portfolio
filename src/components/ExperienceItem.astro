@@ -1,0 +1,17 @@
+﻿---
+const { company, role, period, highlights } = Astro.props;
+---
+<div class="card timeline-item">
+  <div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+    <div>
+      <strong>{company}</strong>
+      <div style="color: var(--muted);">{role}</div>
+    </div>
+    <span class="badge">{period}</span>
+  </div>
+  <ul style="margin: 0; padding-left: 18px;">
+    {highlights.map((item) => (
+      <li>{item}</li>
+    ))}
+  </ul>
+</div>

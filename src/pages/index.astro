@@ -1,0 +1,92 @@
+﻿---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import ExperienceItem from "../components/ExperienceItem.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import SkillPill from "../components/SkillPill.astro";
+import { site } from "../data/site";
+
+const title = `${site.name} | ${site.role}`;
+const description = site.tagline;
+---
+
+<BaseLayout title={title} description={description}>
+  <Header name={site.name} role={site.role} location={site.location} />
+
+  <main>
+    <section class="container hero reveal">
+      <div>
+        <h1>Portfolio iOS con foco en impacto real</h1>
+        <p>{site.tagline}</p>
+        <div class="cta">
+          <a class="button" href={`mailto:${site.email}`}>Hablemos</a>
+          <a class="button secondary" href="#projects">Ver proyectos</a>
+        </div>
+        <div style="margin-top: 18px; display: flex; gap: 14px; flex-wrap: wrap; color: var(--muted);">
+          <span>GitHub: {site.links.github}</span>
+          <span>LinkedIn: {site.links.linkedin}</span>
+          <span>App Store: {site.links.appstore}</span>
+        </div>
+      </div>
+      <div class="card">
+        <h2 style="margin-top: 0;">Resumen</h2>
+        <ul style="margin: 0; padding-left: 18px;">
+          {site.summary.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section reveal reveal-delay-1">
+      <div class="container">
+        <h2>Experiencia</h2>
+        <div class="timeline">
+          {site.experience.map((item) => (
+            <ExperienceItem {...item} />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section reveal reveal-delay-2">
+      <div class="container">
+        <h2>Proyectos destacados</h2>
+        <div class="grid-3">
+          {site.projects.map((project) => (
+            <ProjectCard {...project} />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal reveal-delay-3">
+      <div class="container">
+        <h2>Stack y habilidades</h2>
+        <div class="tag-list">
+          {site.skills.map((skill) => (
+            <SkillPill label={skill} />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container card" style="display: grid; gap: 12px;">
+        <h2 style="margin: 0;">Contacto</h2>
+        <p style="margin: 0; color: var(--muted);">
+          Si quieres hablar sobre tu producto iOS, optimizar tu base de codigo o liderar una migracion a SwiftUI,
+          estoy disponible para nuevos retos.
+        </p>
+        <div class="cta">
+          <a class="button" href={`mailto:${site.email}`}>Escribir email</a>
+          <a class="button secondary" href={site.links.linkedin}>LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    Hecho con Astro. {new Date().getFullYear()}.
+  </footer>
+</BaseLayout>

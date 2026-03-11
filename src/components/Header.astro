@@ -1,0 +1,10 @@
+﻿---
+const { name, role, location } = Astro.props;
+---
+<header class="container section">
+  <div class="badge">Disponible para proyectos</div>
+  <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 6px;">
+    <strong style="font-size: 1.1rem;">{name}</strong>
+    <span style="color: var(--muted);">{role} - {location}</span>
+  </div>
+</header>
