@@ -1,14 +1,28 @@
-﻿@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Space+Grotesk:wght@300;400;500;600;700&display=swap");
-
 :root {
-  --ink: #10151b;
-  --muted: #505a66;
-  --bg: #f7f2ea;
-  --accent: #ef6c3b;
-  --accent-2: #1f7a7a;
-  --card: #ffffff;
-  --line: #e2d8c9;
-  --shadow: 0 20px 60px rgba(16, 21, 27, 0.12);
+  color-scheme: light;
+  --bg: #f4f6f8;
+  --bg-alt: #ffffff;
+  --surface: rgba(255, 255, 255, 0.78);
+  --text: #0b0f16;
+  --muted: #5b6472;
+  --accent: #2f6bff;
+  --accent-2: #18a566;
+  --border: rgba(15, 23, 42, 0.12);
+  --shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
+  --radius: 22px;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a0d14;
+  --bg-alt: #0f1420;
+  --surface: rgba(17, 24, 39, 0.7);
+  --text: #f5f7fb;
+  --muted: #a1a7b3;
+  --accent: #6ea1ff;
+  --accent-2: #3fdb9b;
+  --border: rgba(148, 163, 184, 0.2);
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
 
 * {
@@ -17,17 +31,31 @@
 
 body {
   margin: 0;
-  color: var(--ink);
-  background: radial-gradient(1200px 600px at 10% -10%, #fff2df 0%, transparent 60%),
-    radial-gradient(900px 500px at 90% 10%, #e3f3f1 0%, transparent 60%),
+  color: var(--text);
+  background:
+    radial-gradient(900px 500px at 10% -20%, rgba(65, 120, 255, 0.15) 0%, transparent 60%),
+    radial-gradient(800px 600px at 90% 10%, rgba(24, 165, 102, 0.12) 0%, transparent 60%),
     var(--bg);
-  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "SF Pro", "Helvetica Neue",
+    Arial, sans-serif;
   line-height: 1.6;
 }
 
 a {
   color: inherit;
   text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
 }
 
 .container {
@@ -39,12 +67,31 @@ a {
   padding: 72px 0;
 }
 
-.card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 24px;
-  box-shadow: var(--shadow);
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 36px 0 12px;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.identity strong {
+  font-size: 1rem;
+  color: var(--text);
 }
 
 .badge {
@@ -53,35 +100,115 @@ a {
   gap: 8px;
   padding: 6px 14px;
   border-radius: 999px;
-  border: 1px solid var(--line);
-  background: #fffaf2;
+  border: 1px solid var(--border);
+  background: var(--surface);
   font-size: 0.85rem;
   color: var(--muted);
+  backdrop-filter: blur(18px);
+}
+
+.theme-toggle {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  backdrop-filter: blur(18px);
+}
+
+.theme-toggle:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+  border-color: rgba(47, 107, 255, 0.4);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
 }
 
 .hero {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: 36px;
   align-items: center;
 }
 
-.hero h1 {
-  font-family: "DM Serif Display", serif;
-  font-size: clamp(2.6rem, 4vw, 4.2rem);
-  line-height: 1.1;
+.hero-copy h1 {
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  line-height: 1.05;
   margin: 0 0 12px 0;
 }
 
-.hero p {
+.hero-copy p {
   margin: 0 0 18px 0;
   color: var(--muted);
+  font-size: 1.05rem;
 }
 
 .hero .cta {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+}
+
+.hero-links {
+  margin-top: 18px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.hero-media {
+  display: grid;
+  gap: 18px;
+}
+
+.profile-card {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.profile-image {
+  width: 100%;
+  border-radius: 18px;
+  object-fit: cover;
+  aspect-ratio: 4 / 5;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.profile-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.profile-name {
+  font-weight: 600;
+}
+
+.profile-role {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.summary-card h2 {
+  font-size: 1.2rem;
 }
 
 .button {
@@ -91,15 +218,22 @@ a {
   gap: 8px;
   padding: 12px 20px;
   border-radius: 12px;
-  border: 1px solid var(--ink);
-  background: var(--ink);
+  border: 1px solid var(--accent);
+  background: var(--accent);
   color: #ffffff;
   font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
 }
 
 .button.secondary {
   background: transparent;
-  color: var(--ink);
+  color: var(--text);
+  border-color: var(--border);
 }
 
 .grid-2 {
@@ -133,9 +267,15 @@ a {
 .tag {
   border-radius: 999px;
   padding: 6px 14px;
-  border: 1px solid var(--line);
-  background: #fff;
+  border: 1px solid var(--border);
+  background: var(--surface);
   font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.contact-card {
+  display: grid;
+  gap: 12px;
 }
 
 .footer {
@@ -144,9 +284,25 @@ a {
   font-size: 0.9rem;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   .hero {
     grid-template-columns: 1fr;
+  }
+
+  .hero-media {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .topbar-left {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 
@@ -175,4 +331,10 @@ a {
 
 .reveal-delay-3 {
   animation-delay: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation: none;
+  }
 }

@@ -1,4 +1,4 @@
-﻿---
+---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import ExperienceItem from "../components/ExperienceItem.astro";
@@ -15,26 +15,41 @@ const description = site.tagline;
 
   <main>
     <section class="container hero reveal">
-      <div>
-        <h1>Portfolio iOS con foco en impacto real</h1>
+      <div class="hero-copy">
+        <p>Hola, soy</p>
+        <h1>Francisco</h1>
         <p>{site.tagline}</p>
         <div class="cta">
           <a class="button" href={`mailto:${site.email}`}>Hablemos</a>
           <a class="button secondary" href="#projects">Ver proyectos</a>
         </div>
-        <div style="margin-top: 18px; display: flex; gap: 14px; flex-wrap: wrap; color: var(--muted);">
+        <div class="hero-links">
           <span>GitHub: {site.links.github}</span>
           <span>LinkedIn: {site.links.linkedin}</span>
           <span>App Store: {site.links.appstore}</span>
         </div>
       </div>
-      <div class="card">
-        <h2 style="margin-top: 0;">Resumen</h2>
-        <ul style="margin: 0; padding-left: 18px;">
-          {site.summary.map((item) => (
-            <li>{item}</li>
-          ))}
-        </ul>
+      <div class="hero-media">
+        <div class="profile-card">
+          <img
+            class="profile-image"
+            src="/resources/profile.jpeg"
+            alt={`Foto de ${site.name}`}
+            loading="lazy"
+          />
+          <div class="profile-caption">
+            <span class="profile-name">{site.name}</span>
+            <span class="profile-role">{site.role}</span>
+          </div>
+        </div>
+        <div class="card summary-card">
+          <h2 style="margin-top: 0;">Resumen</h2>
+          <ul style="margin: 0; padding-left: 18px;">
+            {site.summary.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -72,7 +87,7 @@ const description = site.tagline;
     </section>
 
     <section class="section">
-      <div class="container card" style="display: grid; gap: 12px;">
+      <div class="container card contact-card">
         <h2 style="margin: 0;">Contacto</h2>
         <p style="margin: 0; color: var(--muted);">
           Si quieres hablar sobre tu producto iOS, optimizar tu base de codigo o liderar una migracion a SwiftUI,

@@ -1,17 +1,52 @@
-﻿---
+---
 import "../styles/global.css";
 
 const { title, description } = Astro.props;
 ---
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{title}</title>
+    <script>
+      (() => {
+        const storageKey = "theme";
+        const stored = localStorage.getItem(storageKey);
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const theme = stored || (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
   </head>
   <body>
     <slot />
+    <script>
+      (() => {
+        const storageKey = "theme";
+        const root = document.documentElement;
+        const button = document.querySelector("[data-theme-toggle]");
+
+        if (!button) return;
+
+        const apply = (theme) => {
+          root.setAttribute("data-theme", theme);
+          button.textContent = theme === "dark" ? "Modo claro" : "Modo oscuro";
+          button.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+        };
+
+        const stored = localStorage.getItem(storageKey);
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const initial = stored || (prefersDark ? "dark" : "light");
+        apply(initial);
+
+        button.addEventListener("click", () => {
+          const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          localStorage.setItem(storageKey, next);
+          apply(next);
+        });
+      })();
+    </script>
   </body>
 </html>
