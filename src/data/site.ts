@@ -1,46 +1,46 @@
 ﻿export const site = {
-  name: "Alex Rivera",
-  role: "Senior iOS Developer",
-  location: "Madrid, Spain",
+  name: "Francisco Fresno Severá",
+  role: "Senior iOS Engineer",
+  location: "Alicante, Spain",
   tagline: "Construyo productos iOS de alto rendimiento con enfoque en experiencia, arquitectura limpia y metricas de negocio.",
-  email: "alex.rivera@email.com",
+  email: "francisco.fresno1@gmail.com",
   links: {
-    github: "https://github.com/",
-    linkedin: "https://www.linkedin.com/",
+    github: "https://github.com/ffsdev11",
+    linkedin: "https://www.linkedin.com/in/franciscofresnosevera/",
     appstore: "https://apps.apple.com/"
   },
   summary: [
-    "12+ anos creando apps iOS para fintech, salud y movilidad.",
-    "Especialista en Swift, SwiftUI, UIKit, Combine, TCA y arquitecturas modulares.",
-    "Enfoque en performance, accesibilidad, analitica y calidad de codigo."
+    "5+ años creando apps iOS.",
+    "Especialista en Swift, SwiftUI, UIKit, Combine y arquitecturas modulares.",
+    "Enfoque en performance, accesibilidad, analitica y calidad de código."
   ],
   experience: [
     {
-      company: "Nautilus Health",
+      company: "Facephi Biometría",
       role: "Senior iOS Engineer",
-      period: "2022 - Actual",
+      period: "Jun 2022 - Actual",
       highlights: [
-        "Lidere la migracion gradual a SwiftUI y Combine, reduciendo tiempo de desarrollo en un 25%.",
-        "Disene una arquitectura modular con SPM para aislar features y acelerar CI.",
-        "Mejore la estabilidad de la app reduciendo crashes en un 40% mediante observabilidad y QA automatizado."
+        "Integración de diferentes SDKs internos en apps demo.",
+        "Implementación de la metodología TDD",
+        "Refactorización de apps de UIKit a SwiftUI."
       ]
     },
     {
-      company: "Pulse Pay",
+      company: "Rudo apps",
       role: "iOS Engineer",
-      period: "2019 - 2022",
+      period: "2021 - Jun 2022",
       highlights: [
-        "Implemente flujos de onboarding y KYC con enfoque en seguridad y conversion.",
-        "Reduje tiempos de carga un 30% con cacheo inteligente y optimizacion de imagenes.",
-        "Colabore con producto para definir eventos de analitica y experimentos A/B."
+        "Desarrollador de apps de clientes con +17mil valoraciones.",
+        "Tech Lead del equipo iOS.",
+        "Formación a nuevas incorporaciones y programa Academy."
       ]
     }
   ],
   projects: [
     {
-      name: "Hydra Wallet",
-      description: "Billetera digital con autenticacion biometrica, envio instantaneo y soporte multi-moneda.",
-      stack: ["SwiftUI", "Combine", "CryptoKit", "Firebase"],
+      name: "Facephi Onboarding",
+      description: "App de onboarding digital.",
+      stack: ["SwiftUI", "Combine", ""],
       impact: "+18% conversion en verificacion y 4.8 rating en App Store."
     },
     {
@@ -50,10 +50,10 @@
       impact: "Retencion mensual +22% con notificaciones inteligentes."
     },
     {
-      name: "Orbit Transit",
-      description: "App de movilidad con rutas, pagos y ticketing desde el movil.",
+      name: "Hofmann",
+      description: "App de creación de albumes de foto con capacidad de edición, filtros y texto.",
       stack: ["Swift", "MapKit", "GraphQL"],
-      impact: "Reduccion de tickets de soporte en 35%."
+      impact: "Mantenimiento y creación de nuevas funcionalidades como 'stickers'."
     }
   ],
   skills: [
@@ -61,13 +61,10 @@
     "SwiftUI",
     "UIKit",
     "Combine",
-    "TCA",
     "Async/Await",
-    "Core Data",
     "SPM",
     "CI/CD",
     "Unit & UI Testing",
-    "Accessibility",
-    "Performance"
+    "Accessibility"
   ]
 };
